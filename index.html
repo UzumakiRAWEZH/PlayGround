@@ -1,0 +1,103 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#f6f1e7">
+  <meta name="description" content="Take a quiet walk through Hikarizaka, where spring lingers and every familiar road holds a small story.">
+  <title>Hikarizaka — A quiet day</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+  <script src="game.js" defer></script>
+</head>
+<body>
+  <div class="app-shell">
+    <header class="topbar">
+      <a class="wordmark" href="#home" aria-label="Hikarizaka home">
+        <span class="mark-flower" aria-hidden="true">✿</span>
+        <span>HIKARIZAKA<small>SPRING WALK · 01</small></span>
+      </a>
+      <div class="topbar-right">
+        <span class="edition"><i></i> AN UNOFFICIAL FAN-MADE TRIBUTE</span>
+        <button class="sound-toggle" id="soundToggle" type="button" aria-pressed="false" title="Toggle gentle ambience"><span class="sound-icon">♪</span><span class="sound-label">SOUND OFF</span></button>
+      </div>
+    </header>
+
+    <main id="home">
+      <section class="intro-row" aria-label="About this walk">
+        <div>
+          <p class="eyebrow"><span>HIKARIZAKA, JAPAN</span><span class="eyebrow-line"></span><span>LATE APRIL</span></p>
+          <h1>A day that <em>doesn’t hurry.</em></h1>
+        </div>
+        <p class="intro-copy">The afternoon bell has rung. Take the long way home, say hello to an old friend, and let the petals decide where you go.</p>
+      </section>
+
+      <section class="experience" aria-label="Hikarizaka walking simulator">
+        <div class="game-column">
+          <div class="scene-frame">
+            <canvas id="world" aria-label="A walkable springtime town. Use arrow keys or WASD to walk around."></canvas>
+            <div class="scene-vignette" aria-hidden="true"></div>
+            <div class="scene-topline">
+              <div class="weather-pill"><span class="sun-mark">☼</span><span>SOFT SUNSHOWER</span></div>
+              <div class="scene-time"><span class="time-dot"></span><span id="clock">16:24</span><span class="time-divider">·</span><span>THURSDAY</span></div>
+            </div>
+            <div class="location-card" id="locationCard"><span class="location-pin">⌖</span><span><small>YOU ARE NEAR</small><strong id="locationName">Hill road</strong></span></div>
+            <div class="arrival-toast" id="arrivalToast" aria-live="polite"></div>
+            <div class="dialogue" id="dialogue" aria-live="polite" hidden>
+              <div class="dialogue-top"><span class="dialogue-speaker" id="speaker">A familiar voice</span><button id="closeDialogue" class="icon-button" type="button" aria-label="Close conversation">×</button></div>
+              <p id="dialogueText"></p>
+              <button id="continueDialogue" class="dialogue-next" type="button">CONTINUE <span>↗</span></button>
+            </div>
+            <div class="start-card" id="startCard">
+              <div class="start-flower">✿</div>
+              <p class="start-kicker">A LITTLE TIME TO YOURSELF</p>
+              <h2>Walk with<br>the afternoon.</h2>
+              <p>Hikarizaka is quieter after the last bell. There’s no rush to get anywhere.</p>
+              <button class="start-button" id="startGame" type="button">Start <span>→</span></button>
+              <span class="start-footnote">A quiet, original fan-made tribute</span>
+            </div>
+            <div class="mini-hud" id="miniHud" hidden>
+              <span class="hud-flower">✿</span><span><small>PLACES FOUND</small><strong><b id="foundCount">0</b> <i>/</i> 5</strong></span>
+            </div>
+            <button class="reset-button" id="resetGame" type="button" title="Start the walk over" aria-label="Start the walk over" hidden>↻</button>
+            <div class="mobile-controls" id="mobileControls" aria-label="Touch movement controls">
+              <button class="dpad dpad-up" data-dir="up" type="button" aria-label="Walk up">⌃</button>
+              <button class="dpad dpad-left" data-dir="left" type="button" aria-label="Walk left">‹</button>
+              <button class="dpad dpad-down" data-dir="down" type="button" aria-label="Walk down">⌄</button>
+              <button class="dpad dpad-right" data-dir="right" type="button" aria-label="Walk right">›</button>
+              <button class="touch-interact" id="touchInteract" type="button" aria-label="Interact">E</button>
+            </div>
+            <button class="interact-prompt" id="interactPrompt" type="button" hidden><span>↵</span> <b>LOOK AROUND</b></button>
+          </div>
+          <div class="game-footer">
+            <div class="controls-hint"><span class="keycap">W</span><span class="keycap">A</span><span class="keycap">S</span><span class="keycap">D</span><span class="hint-label">or arrow keys to walk</span></div>
+            <span class="footer-divider"></span>
+            <span class="hint-label"><span class="keycap wide">E</span> pause &amp; look around</span>
+            <span class="walk-status" id="walkStatus"><i></i> WAITING IN THE QUIET</span>
+          </div>
+        </div>
+
+        <aside class="side-panel">
+          <section class="journal-card">
+            <div class="panel-heading"><span>FIELD NOTES</span><span class="note-number">01 — 05</span></div>
+            <h2>Take the<br><em>scenic route.</em></h2>
+            <p class="journal-copy">Five little places are waiting along the way. Wander close and press <kbd>E</kbd> when a thought finds you.</p>
+            <div class="discovery-list" id="discoveryList">
+              <div class="discovery-item" data-place="hill"><span class="check-circle">✓</span><span><b>The old school gate</b><small>Where the hill road ends</small></span><i>01</i></div>
+              <div class="discovery-item" data-place="bakery"><span class="check-circle">✓</span><span><b>Maple &amp; Milk</b><small>Warm bread, nearly gone</small></span><i>02</i></div>
+              <div class="discovery-item" data-place="bus"><span class="check-circle">✓</span><span><b>Last bus stop</b><small>The long way home</small></span><i>03</i></div>
+              <div class="discovery-item" data-place="bridge"><span class="check-circle">✓</span><span><b>Petal bridge</b><small>Listen to the water</small></span><i>04</i></div>
+              <div class="discovery-item" data-place="sakura"><span class="check-circle">✓</span><span><b>Sakura hill</b><small>One more spring</small></span><i>05</i></div>
+            </div>
+            <div class="journal-bottom"><span class="tiny-flower">✿</span><span id="journalStatus">The afternoon is yours.</span></div>
+          </section>
+          <div class="quote-card"><span class="quote-mark">“</span><p>Even the road we walk every day can look different when we take it together.</p><span class="quote-credit">— A NOTE LEFT IN THE CLASSROOM</span></div>
+        </aside>
+      </section>
+      <footer class="page-footer"><span>HIKARIZAKA, AFTER THE LAST BELL</span><span>TAKE YOUR TIME <span class="footer-spark">✳</span></span></footer>
+    </main>
+  </div>
+</body>
+</html>
